@@ -1,16 +1,6 @@
 {
   "productos": [
     {
-      "id": "m1",
-      "nombre": "Cono Tradicional",
-      "descripcion": "Cono de papas, solo papas. Elige tu salsa en las notas del pedido.",
-      "precio": 65,
-      "imagen": "",
-      "emoji": "🍟",
-      "color": "#8E3DD8",
-      "agotado": false
-    },
-    {
       "id": "m5",
       "nombre": "Alitas o Boneless x5",
       "descripcion": "5 piezas con papas. Elige tu salsa en las notas.",
