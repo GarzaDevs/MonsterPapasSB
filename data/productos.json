@@ -31,16 +31,6 @@
       "agotado": false
     },
     {
-      "id": "m4",
-      "nombre": "Monster Jumbo",
-      "descripcion": "Cono de papas con 8 boneless. ¡Ponte creativo con tu salsa!",
-      "precio": 125,
-      "imagen": "",
-      "emoji": "🍟",
-      "color": "#8E3DD8",
-      "agotado": false
-    },
-    {
       "id": "m5",
       "nombre": "Alitas o Boneless x5",
       "descripcion": "5 piezas con papas. Elige tu salsa en las notas.",
