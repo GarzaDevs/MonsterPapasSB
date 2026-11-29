@@ -11,16 +11,6 @@
       "agotado": false
     },
     {
-      "id": "m2",
-      "nombre": "Monster Regular",
-      "descripcion": "Cono de papas con 4 boneless. ¡Ponte creativo con tu salsa!",
-      "precio": 85,
-      "imagen": "",
-      "emoji": "🍟",
-      "color": "#8E3DD8",
-      "agotado": false
-    },
-    {
       "id": "m5",
       "nombre": "Alitas o Boneless x5",
       "descripcion": "5 piezas con papas. Elige tu salsa en las notas.",
