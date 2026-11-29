@@ -21,16 +21,6 @@
       "agotado": false
     },
     {
-      "id": "m3",
-      "nombre": "Monster Grande",
-      "descripcion": "Cono de papas con 6 boneless. ¡Ponte creativo con tu salsa!",
-      "precio": 105,
-      "imagen": "",
-      "emoji": "🍟",
-      "color": "#8E3DD8",
-      "agotado": false
-    },
-    {
       "id": "m5",
       "nombre": "Alitas o Boneless x5",
       "descripcion": "5 piezas con papas. Elige tu salsa en las notas.",
