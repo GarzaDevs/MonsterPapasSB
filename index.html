@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monster Papas SB · Menú</title>
+<meta name="description" content="Menú de Monster Papas SB. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#150a26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Monster Papas SB">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/LOGO.webp">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=6">
+<style>.chips,.sec-t,.dinfo .cat{display:none!important}</style>
+</head>
+<body>
+<header class="header">
+  <a href="#" class="brand"><img src="img/LOGO.webp" alt="Monster Papas SB"><span>MONSTER <b>PAPAS</b> SB</span></a>
+  <div class="hbtns">
+    <a class="icon-btn" href="https://www.tiktok.com/@monster.papas.sb?_r=1&amp;_t=ZS-9BoUWtywys0" target="_blank" rel="noopener" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+    <a class="icon-btn" href="https://www.facebook.com/profile.php?id=61574323604761" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+    </a>
+    <a class="icon-btn" href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener" aria-label="Ubicación">📍</a>
+    <button class="cart-btn" onclick="abrir('sheet-carrito')" aria-label="Carrito">🛒<i id="badge">0</i></button>
+  </div>
+</header>
+
+<div class="install" id="install" hidden><img src="img/icon-192.png" alt=""><p id="install-txt"></p><button class="btn-inst" id="install-btn" hidden onclick="instalar()">Instalar</button><button class="x" onclick="cerrarInstalar()" aria-label="Cerrar">✕</button></div>
+
+<section class="hero">
+  <div class="hero-txt">
+    <p class="kicker">🔥 Hecho al momento</p>
+    <h1>¡Papas boneless <span>en cono!</span></h1>
+    <p>Toca un producto para verlo, agrégalo y pídelo por WhatsApp.</p>
+    <a href="#menu" class="btn-hero">Ver menú ↓</a>
+  </div>
+  <img src="img/LOGO.webp" alt="" class="hero-logo">
+</section>
+
+<main class="wrap" id="menu"><div id="productos"></div><p class="vacio" id="cargando">Cargando menú… 🍟</p></main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="https://www.facebook.com/profile.php?id=61574323604761" target="_blank" rel="noopener">📘 Facebook</a>
+    <a href="https://www.tiktok.com/@monster.papas.sb?_r=1&amp;_t=ZS-9BoUWtywys0" target="_blank" rel="noopener">🎵 TikTok</a>
+    <a href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener">📍 Cómo llegar</a>
+    <a href="aviso-de-privacidad.html">🔒 Aviso de privacidad</a>
+  </div>
+  © <span id="year"></span> MONSTER PAPAS SB · Todos los derechos reservados
+</footer>
+
+<button class="cart-bar" id="cart-bar" onclick="abrir('sheet-carrito')">
+  <span id="bar-cant">0 productos</span><span>Ver carrito</span><strong id="bar-total">$0</strong>
+</button>
+
+<!-- DETALLE DE PRODUCTO -->
+<div class="overlay" id="sheet-detalle" onclick="if(event.target===this)cerrar('sheet-detalle')">
+  <div class="sheet">
+    <div class="grab"></div>
+    <button class="x-float" onclick="cerrar('sheet-detalle')" aria-label="Cerrar">✕</button>
+    <div class="sheet-body nopad" id="detalle"></div>
+  </div>
+</div>
+
+<!-- CARRITO -->
+<div class="overlay" id="sheet-carrito" onclick="if(event.target===this)cerrar('sheet-carrito')">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>🛒 Tu pedido</h2><button onclick="cerrar('sheet-carrito')" aria-label="Cerrar">✕</button></div>
+    <div class="sheet-body" id="carrito-items"></div>
+    <div class="sheet-foot">
+      <div class="total"><span>Total</span><strong id="carrito-total">$0.00</strong></div>
+      <div class="acciones"><button class="btn-ghost" onclick="vaciarCarrito()">Vaciar</button>
+      <button class="btn-main" id="btn-continuar" onclick="abrirCheckout()">Continuar →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="sheet-checkout" onclick="if(event.target===this)cerrar('sheet-checkout')">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>📝 Tus datos</h2><button onclick="cerrar('sheet-checkout')" aria-label="Cerrar">✕</button></div>
+    <form class="sheet-body" id="form-pedido" onsubmit="enviarPedido(event)">
+      <div class="campo"><span class="lb">Nombre completo *</span><input id="nombre" required autocomplete="name" placeholder="Ej. Juan Pérez"></div>
+      <div class="campo"><span class="lb">Teléfono *</span><input id="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ej. 866 123 4567"></div>
+
+      <div class="campo">
+        <span class="lb">Tipo de entrega *</span>
+        <div class="entrega-tabs">
+          <button type="button" class="et on" data-tipo="domicilio" onclick="setEntrega('domicilio')">🚚 A domicilio</button>
+          <button type="button" class="et" data-tipo="local" onclick="setEntrega('local')">🏪 Recoger en local</button>
+        </div>
+      </div>
+
+      <div id="campos-domicilio">
+        <div class="campo"><span class="lb">Dirección completa</span><textarea id="direccion" rows="2" placeholder="Calle, número, colonia, referencias…"></textarea></div>
+        <p class="o">— o comparte tu ubicación —</p>
+        <button type="button" class="btn-loc" onclick="usarUbicacion()">📍 Usar mi ubicación actual</button>
+        <div class="campo"><span class="lb">Link de Google Maps</span><input id="ubicacion" type="url" placeholder="https://maps.google.com/…"></div>
+      </div>
+
+      <div id="campos-local" class="hide">
+        <div class="local-info">
+          <b>📍 Recoge tu pedido en el local</b>
+          <a href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener">Ver ubicación en Google Maps →</a>
+          <div style="margin-top:8px;font-size:.82rem;color:#5f5473">Te avisaremos por WhatsApp cuando tu pedido esté listo.</div>
+        </div>
+      </div>
+
+      <div class="campo"><span class="lb">Notas del pedido (opcional)</span><input id="notas" placeholder="Salsa: Búfalo, BBQ, Ranch… ¡Ponte creativo!"></div>
+      <div class="total res"><span>Total</span><strong id="checkout-total">$0.00</strong></div>
+
+      <p style="font-size:.78rem;color:#5f5473;line-height:1.5;margin-bottom:10px;text-align:center">
+        Al enviar tu pedido aceptas nuestro
+        <a href="aviso-de-privacidad.html" target="_blank" style="color:var(--or2);font-weight:700;text-decoration:underline">Aviso de Privacidad</a>.
+      </p>
+
+      <button type="submit" class="btn-wa">📲 Enviar pedido por WhatsApp</button>
+      <button type="button" class="btn-link" onclick="ir('sheet-checkout','sheet-carrito')">← Volver al carrito</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/app.js?v=6"></script>
+<script>
+/* orden-alfabetico: todos los productos sueltos, sin categorías, de la A a la Z */
+function render() {
+  $('cargando').style.display = 'none';
+  const l = productos;
+  $('productos').innerHTML = l.length
+    ? `<div class="grid">${l.map(tarjeta).join('')}</div>`
+    : '<p class="vacio">Pronto tendremos el menú aquí 🍽️</p>';
+}
+</script>
+</body>
+</html>

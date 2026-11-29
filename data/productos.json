@@ -1,0 +1,84 @@
+{
+  "productos": [
+    {
+      "id": "m1",
+      "nombre": "Cono Tradicional",
+      "descripcion": "Cono de papas, solo papas. Elige tu salsa en las notas del pedido.",
+      "precio": 65,
+      "imagen": "",
+      "emoji": "🍟",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m2",
+      "nombre": "Monster Regular",
+      "descripcion": "Cono de papas con 4 boneless. ¡Ponte creativo con tu salsa!",
+      "precio": 85,
+      "imagen": "",
+      "emoji": "🍟",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m3",
+      "nombre": "Monster Grande",
+      "descripcion": "Cono de papas con 6 boneless. ¡Ponte creativo con tu salsa!",
+      "precio": 105,
+      "imagen": "",
+      "emoji": "🍟",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m4",
+      "nombre": "Monster Jumbo",
+      "descripcion": "Cono de papas con 8 boneless. ¡Ponte creativo con tu salsa!",
+      "precio": 125,
+      "imagen": "",
+      "emoji": "🍟",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m5",
+      "nombre": "Alitas o Boneless x5",
+      "descripcion": "5 piezas con papas. Elige tu salsa en las notas.",
+      "precio": 95,
+      "imagen": "img/alitas-5.jpg",
+      "emoji": "🍗",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m6",
+      "nombre": "Alitas o Boneless x10",
+      "descripcion": "10 piezas con papas. Elige tu salsa en las notas.",
+      "precio": 165,
+      "imagen": "img/alitas-10.jpg",
+      "emoji": "🍗",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m7",
+      "nombre": "Hamburguesa de Boneless",
+      "descripcion": "Hamburguesa con boneless, queso y lechuga.",
+      "precio": 150,
+      "imagen": "",
+      "emoji": "🍔",
+      "color": "#8E3DD8",
+      "agotado": false
+    },
+    {
+      "id": "m8",
+      "nombre": "Combo Monster",
+      "descripcion": "10 boneless o alitas + 2 dedos de queso + papas.",
+      "precio": 195,
+      "imagen": "img/combo-monster.jpg",
+      "emoji": "🍗",
+      "color": "#8E3DD8",
+      "agotado": false
+    }
+  ]
+}
