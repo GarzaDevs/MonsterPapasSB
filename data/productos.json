@@ -61,16 +61,6 @@
       "agotado": false
     },
     {
-      "id": "m7",
-      "nombre": "Hamburguesa de Boneless",
-      "descripcion": "Hamburguesa con boneless, queso y lechuga.",
-      "precio": 150,
-      "imagen": "",
-      "emoji": "🍔",
-      "color": "#8E3DD8",
-      "agotado": false
-    },
-    {
       "id": "m8",
       "nombre": "Combo Monster",
       "descripcion": "10 boneless o alitas + 2 dedos de queso + papas.",
