@@ -1,0 +1,1 @@
+- [design-v1](memory/design-v1.md) — Diseño nocturno neón aplicado (Bebas Neue + Space Grotesk, ink/neon/amber)
