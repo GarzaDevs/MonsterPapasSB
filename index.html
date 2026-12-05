@@ -6,6 +6,7 @@
 <title>Monster Papas SB · Menú</title>
 <meta name="description" content="Boneless y alitas en cono. Arma tu pedido y envíalo por WhatsApp.">
 <meta name="theme-color" content="#0A0A0F">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,53 +17,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
+<a href="#menu" class="skip-link">Saltar al contenido principal</a>
+
 <header class="header">
-  <a href="#" class="brand" aria-label="Monster Papas SB - Inicio">
-    <img src="img/LOGO.webp" alt="" width="40" height="40" loading="lazy">
+  <a href="#menu" class="brand" aria-label="Monster Papas SB - Menú">
+    <img src="img/LOGO.webp" alt="Monster Papas SB" width="36" height="36" loading="eager">
     <span>MONSTER <b>PAPAS</b> SB</span>
   </a>
   <div class="hbtns">
     <a class="icon-btn" href="https://www.tiktok.com/@monster.papas.sb?_r=1&amp;_t=ZS-9BoUWtywys0" target="_blank" rel="noopener" aria-label="TikTok">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
     </a>
     <a class="icon-btn" href="https://www.facebook.com/profile.php?id=61574323604761" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
     </a>
-    <a class="icon-btn" href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener" aria-label="Ubicación">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <a class="icon-btn" href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener" aria-label="Ubicación en Google Maps">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
     </a>
-    <button class="cart-btn" onclick="abrir('sheet-carrito')" aria-label="Carrito">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <button class="cart-btn" onclick="abrir('sheet-carrito')" aria-label="Abrir carrito de compras">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
       <i id="badge" aria-hidden="true">0</i>
     </button>
   </div>
 </header>
 
 <div class="install" id="install" hidden>
-  <img src="img/icon-192.png" alt="" width="36" height="36">
+  <img src="img/icon-192.png" alt="" width="36" height="36" loading="lazy">
   <p id="install-txt"></p>
   <button class="btn-inst" id="install-btn" hidden onclick="instalar()">Instalar app</button>
-  <button class="x" onclick="cerrarInstalar()" aria-label="Cerrar">✕</button>
+  <button class="x" onclick="cerrarInstalar()" aria-label="Cerrar aviso de instalación">✕</button>
 </div>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-inner">
     <div class="hero-copy">
       <p class="kicker">Cono en mano, salsa en dedos.</p>
-      <h1 id="hero-title">MONSTER<br><span>PAPAS</span> SB</h1>
+      <h1 id="hero-title" class="text-balance">MONSTER<br><span>PAPAS</span> SB</h1>
       <p class="hero-sub">Boneless y alitas en cono. Hecho al momento.</p>
-      <a href="#menu" class="btn-hero">Armar mi cono →</a>
+      <a href="#menu" class="btn-hero">Ver el menú</a>
     </div>
-    <div class="hero-cone" aria-hidden="true">
-      <img src="img/LOGO.webp" alt="" loading="eager">
+    <div class="hero-cone">
+      <img src="img/LOGO.webp" alt="Monster Papas SB cono de boneless" width="260" height="260" loading="eager" fetchpriority="high">
     </div>
   </div>
 </section>
 
 <main class="wrap" id="menu">
+  <h2 class="sr-only">Menú de productos</h2>
   <div id="productos"></div>
   <p class="vacio" id="cargando" aria-live="polite">Cargando menú…</p>
 </main>
@@ -77,7 +81,7 @@
   <p class="copy">© <span id="year"></span> MONSTER PAPAS SB · Todos los derechos reservados</p>
 </footer>
 
-<button class="cart-bar" id="cart-bar" onclick="abrir('sheet-carrito')" aria-label="Ver carrito">
+<button class="cart-bar" id="cart-bar" onclick="abrir('sheet-carrito')" aria-label="Ver carrito de compras">
   <span id="bar-cant">0 productos</span>
   <span id="bar-total">$0.00</span>
 </button>
@@ -86,7 +90,7 @@
 <div class="overlay" id="sheet-detalle" onclick="if(event.target===this)cerrar('sheet-detalle')" role="dialog" aria-modal="true" aria-labelledby="detalle-title">
   <div class="sheet">
     <div class="grab" aria-hidden="true"></div>
-    <button class="x-float" onclick="cerrar('sheet-detalle')" aria-label="Cerrar detalle">✕</button>
+    <button class="x-float" onclick="cerrar('sheet-detalle')" aria-label="Cerrar detalle de producto">✕</button>
     <div class="sheet-body nopad" id="detalle"></div>
   </div>
 </div>
@@ -104,7 +108,7 @@
       <div class="total"><span>Total</span><strong id="carrito-total">$0.00</strong></div>
       <div class="acciones">
         <button class="btn-ghost" onclick="vaciarCarrito()">Vaciar</button>
-        <button class="btn-main" id="btn-continuar" onclick="abrirCheckout()" disabled>Continuar →</button>
+        <button class="btn-main" id="btn-continuar" onclick="abrirCheckout()" disabled>Continuar</button>
       </div>
     </div>
   </div>
@@ -125,12 +129,12 @@
       </div>
       <div class="campo">
         <label class="lb" for="telefono">Teléfono <span aria-hidden="true">*</span></label>
-        <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ej. 866 123 4567">
+        <input id="telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" spellcheck="false" placeholder="Ej. 866 123 4567">
       </div>
 
       <div class="campo">
-        <label class="lb">Tipo de entrega <span aria-hidden="true">*</span></label>
-        <div class="entrega-tabs" role="radiogroup" aria-label="Tipo de entrega">
+        <span class="lb" id="entrega-lb">Tipo de entrega <span aria-hidden="true">*</span></span>
+        <div class="entrega-tabs" role="radiogroup" aria-labelledby="entrega-lb">
           <button type="button" class="et on" data-tipo="domicilio" onclick="setEntrega('domicilio')" role="radio" aria-checked="true">🚚 A domicilio</button>
           <button type="button" class="et" data-tipo="local" onclick="setEntrega('local')" role="radio" aria-checked="false">🏪 Recoger en local</button>
         </div>
@@ -145,38 +149,37 @@
         <button type="button" class="btn-loc" onclick="usarUbicacion()">📍 Usar mi ubicación actual</button>
         <div class="campo">
           <label class="lb" for="ubicacion">Link de Google Maps</label>
-          <input id="ubicacion" name="ubicacion" type="url" placeholder="https://maps.google.com/…">
+          <input id="ubicacion" name="ubicacion" type="url" spellcheck="false" autocomplete="url" placeholder="https://maps.google.com/…">
         </div>
       </div>
 
       <div id="campos-local" class="hide">
         <div class="local-info">
           <b>📍 Recoge tu pedido en el local</b>
-          <a href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener">Ver ubicación en Google Maps →</a>
+          <a href="https://maps.app.goo.gl/GogSaF7n7ctvdEYt5" target="_blank" rel="noopener">Ver ubicación en Google Maps</a>
           <div style="margin-top:8px;font-size:.82rem;color:var(--muted)">Te avisaremos por WhatsApp cuando tu pedido esté listo.</div>
         </div>
       </div>
 
       <div class="campo">
         <label class="lb" for="notas">Notas del pedido (opcional)</label>
-        <input id="notas" name="notas" placeholder="Salsa: Búfalo, BBQ, Ranch… ¡Ponte creativo!">
+        <input id="notas" name="notas" autocomplete="off" placeholder="Salsa: Búfalo, BBQ, Ranch... ¡Ponte creativo!">
       </div>
 
       <div class="total res"><span>Total</span><strong id="checkout-total">$0.00</strong></div>
 
-      <p class="legal">Al enviar tu pedido aceptas nuestro <a href="aviso-de-privacidad.html" target="_blank">Aviso de Privacidad</a>.</p>
+      <p class="legal">Al enviar tu pedido aceptas nuestro <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">Aviso de Privacidad</a>.</p>
 
-      <button type="submit" class="btn-main btn-wa">📲 Pedir por WhatsApp</button>
-      <button type="button" class="btn-link" onclick="ir('sheet-checkout','sheet-carrito')">← Volver al carrito</button>
+      <button type="submit" class="btn-main btn-wa" id="btn-submit-order">📲 Pedir por WhatsApp</button>
+      <button type="button" class="btn-link" onclick="ir('sheet-checkout','sheet-carrito')">Volver al carrito</button>
     </form>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/app.js?v=7"></script>
+<script src="js/app.js?v=8"></script>
 <script>
-/* orden alfabético: todos los productos sueltos, de la A a la Z */
 function render() {
   $('cargando').style.display = 'none';
   const l = [...productos].sort((a,b) => a.nombre.localeCompare(b.nombre));

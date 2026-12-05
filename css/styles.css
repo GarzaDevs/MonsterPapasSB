@@ -94,7 +94,8 @@ a { color: inherit; text-decoration: none; }
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-  border-radius: var(--r-sm);
+  /* Use outline-offset instead of border-radius to avoid layout shift */
+  /* border-radius: var(--r-sm); */
 }
 
 /* Selection */
@@ -111,6 +112,12 @@ a { color: inherit; text-decoration: none; }
    ============================================================ */
 .font-display { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
 .font-ui { font-family: 'Space Grotesk', sans-serif; }
+
+/* Tabular numbers for prices & quantities */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Prevent widows on headings */
+.text-balance { text-wrap: balance; }
 
 /* ============================================================
    Header
@@ -405,6 +412,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.01em;
   line-height: 1.2;
   color: var(--paper);
+  text-wrap: balance;
 }
 
 .card .desc {
@@ -433,6 +441,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 1.5rem;
   color: var(--amber);
   letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .add {
@@ -666,7 +675,7 @@ a { color: inherit; text-decoration: none; }
   font-size: var(--fs-body);
   margin-bottom: var(--space-3);
 }
-.total strong { font-family: 'Bebas Neue', sans-serif; color: var(--amber); font-size: 1.75rem; letter-spacing: 0.01em; }
+.total strong { font-family: 'Bebas Neue', sans-serif; color: var(--amber); font-size: 1.75rem; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
 
 .total.res { background: var(--ink-elev); padding: var(--space-3) var(--space-4); border-radius: var(--r-md); margin: var(--space-4) 0; }
 
@@ -779,7 +788,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.01em;
   line-height: 1.15;
 }
-.dinfo .dp { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amber); margin: var(--space-2) 0; }
+.dinfo .dp { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amber); margin: var(--space-2) 0; font-variant-numeric: tabular-nums; }
 .dinfo .dd { color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-relaxed); white-space: pre-line; }
 
 .dbar {
@@ -796,7 +805,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .dbar .qty button { width: 48px; height: 48px; font-size: 1.25rem; border-radius: var(--r-md); }
-.dbar .qty span { font-size: 1.25rem; min-width: 32px; font-family: 'Bebas Neue', sans-serif; color: var(--amber); }
+.dbar .qty span { font-size: 1.25rem; min-width: 32px; font-family: 'Bebas Neue', sans-serif; color: var(--amber); font-variant-numeric: tabular-nums; }
 .dbar .btn-main { padding: var(--space-3) var(--space-6); font-size: var(--fs-body); }
 
 /* ============================================================
@@ -821,7 +830,7 @@ a { color: inherit; text-decoration: none; }
 
 .ci .in { flex: 1; min-width: 0; }
 .ci h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ci .p { font-family: 'Bebas Neue', sans-serif; color: var(--amber); font-size: 1.125rem; margin-top: 2px; }
+.ci .p { font-family: 'Bebas Neue', sans-serif; color: var(--amber); font-size: 1.125rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
 .qty { display: flex; align-items: center; gap: var(--space-2); }
 .qty button {
@@ -999,6 +1008,34 @@ a { color: inherit; text-decoration: none; }
    Utility
    ============================================================ */
 .hide { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  background: var(--neon);
+  color: var(--ink);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--r-sm);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  z-index: 1000;
+  transition: top var(--fast);
+}
+.skip-link:focus { top: var(--space-4); }
 
 /* ============================================================
    Reduced Motion
