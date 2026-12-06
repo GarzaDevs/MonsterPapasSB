@@ -1,13 +1,11 @@
 /* ===== CONFIG ===== */
 const CONFIG = { whatsapp: '528661834845', moneda: '$' };
-const currencyFormatter = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-const dateFormatter = new Intl.DateTimeFormat('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
-const money = n => currencyFormatter.format(Number(n) || 0);
 
 let productos = [], carrito = [], detalleId = null, detalleQty = 1, scrollGuardado = 0, tipoEntrega = 'domicilio';
 try { carrito = JSON.parse(localStorage.getItem('monster_carrito') || '[]'); } catch (e) {}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => CONFIG.moneda + Number(n).toFixed(2);
 
 document.addEventListener('DOMContentLoaded', async () => {
   $('year').textContent = new Date().getFullYear();
@@ -23,26 +21,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 /* ===== MENÚ ===== */
 function tarjeta(p, i) {
   return `<article class="card" style="animation-delay:${Math.min(i, 12) * .05}s" onclick="abrirDetalle('${esc(p.id)}')">
-    <div class="ph" style="background:${esc(p.color || '#14141E')}">
-      ${p.agotado ? '<span class="tag agotado">Agotado</span>' : ''}
-      ${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="300" height="255" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
-      <div class="fb" style="display:${p.imagen ? 'none' : 'flex'}" aria-hidden="true">${esc(p.emoji || '🍟')}</div>
+    <div class="ph" style="background:${esc(p.color || '#FFE600')}">
+      ${p.agotado ? '<span class="tag">Agotado</span>' : ''}
+      ${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+      <div class="fb" style="display:${p.imagen ? 'none' : 'flex'}">${esc(p.emoji || '🍟')}</div>
     </div>
-    <div class="bd">
-      <h3>${esc(p.nombre)}</h3>
-      <p class="desc">${esc(p.descripcion)}</p>
-      <div class="ft">
-        <span class="precio">${money(p.precio)}</span>
-        <button class="add" ${p.agotado ? 'disabled' : ''} onclick="event.stopPropagation();agregar('${esc(p.id)}')" aria-label="Agregar ${esc(p.nombre)} al carrito">+</button>
-      </div>
-    </div>
+    <div class="bd"><h3>${esc(p.nombre)}</h3><p class="desc">${esc(p.descripcion)}</p>
+      <div class="ft"><span class="precio">${money(p.precio)}</span>
+      <button class="add" ${p.agotado ? 'disabled' : ''} onclick="event.stopPropagation();agregar('${esc(p.id)}')" aria-label="Agregar">+</button></div></div>
   </article>`;
 }
 function render() {
   $('cargando').style.display = 'none';
   $('productos').innerHTML = productos.length
     ? `<div class="grid">${productos.map(tarjeta).join('')}</div>`
-    : '<p class="vacio">Tu cono te espera 🍟</p>';
+    : '<p class="vacio">Pronto tendremos el menú aquí 🍽️</p>';
 }
 
 /* ===== DETALLE ===== */
@@ -50,22 +43,17 @@ function abrirDetalle(id) {
   const p = productos.find(x => x.id === id); if (!p) return;
   detalleId = id; detalleQty = 1;
   $('detalle').innerHTML = `
-    <div class="dimg" style="background:${esc(p.color || '#14141E')}">
-      ${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="500" height="500" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
-      <div class="fb" style="display:${p.imagen ? 'none' : 'flex'}" aria-hidden="true">${esc(p.emoji || '🍟')}</div>
+    <div class="dimg" style="background:${esc(p.color || '#FFE600')}">
+      ${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+      <div class="fb" style="display:${p.imagen ? 'none' : 'flex'}">${esc(p.emoji || '🍟')}</div>
     </div>
     <div class="dinfo">
-      <h2 id="detalle-title">${esc(p.nombre)}</h2>
-      <div class="dp">${money(p.precio)}</div>
+      <h2>${esc(p.nombre)}</h2><div class="dp">${money(p.precio)}</div>
       <p class="dd">${esc(p.descripcion || 'Sin descripción.')}</p>
     </div>
     <div class="dbar">
       ${p.agotado ? '<button class="btn-main" disabled>Agotado</button>' : `
-      <div class="qty">
-        <button onclick="dQty(-1)" aria-label="Disminuir cantidad de ${esc(p.nombre)}">−</button>
-        <span id="dq" aria-label="Cantidad">1</span>
-        <button onclick="dQty(1)" aria-label="Aumentar cantidad de ${esc(p.nombre)}">+</button>
-      </div>
+      <div class="qty"><button onclick="dQty(-1)">−</button><span id="dq">1</span><button onclick="dQty(1)">+</button></div>
       <button class="btn-main" id="dbtn" onclick="dAgregar()">Agregar · ${money(p.precio)}</button>`}
     </div>`;
   $('detalle').scrollTop = 0;
@@ -106,18 +94,14 @@ function ui() {
 }
 function pintarCarrito() {
   $('carrito-items').innerHTML = !carrito.length
-    ? '<div class="empty"><b aria-hidden="true">🛒</b>Tu carrito está vacío.<br>¡Agrega algo rico!</div>'
+    ? '<div class="empty"><b>🛒</b>Tu carrito está vacío.<br>¡Agrega algo rico!</div>'
     : carrito.map(i => `<div class="ci">
-        <div class="im" style="background:${esc(i.color || '#14141E')}">${i.imagen ? `<img src="${esc(i.imagen)}" alt="${esc(i.nombre)}" width="64" height="64" onerror="this.remove()">` : esc(i.emoji || '🍟')}</div>
+        <div class="im" style="background:${esc(i.color || '#FFF6A8')}">${i.imagen ? `<img src="${esc(i.imagen)}" alt="" onerror="this.remove()">` : esc(i.emoji || '🍟')}</div>
         <div class="in"><h4>${esc(i.nombre)}</h4><div class="p">${money(i.precio * i.cantidad)}</div></div>
-        <div class="qty">
-          <button onclick="cantidad('${esc(i.id)}',-1)" aria-label="Restar uno a ${esc(i.nombre)}">−</button>
-          <span aria-label="Cantidad">${i.cantidad}</span>
-          <button onclick="cantidad('${esc(i.id)}',1)" aria-label="Sumar uno a ${esc(i.nombre)}">+</button>
-        </div></div>`).join('');
+        <div class="qty"><button onclick="cantidad('${esc(i.id)}',-1)">−</button><span>${i.cantidad}</span><button onclick="cantidad('${esc(i.id)}',1)">+</button></div></div>`).join('');
 }
 
-/* ===== HOJAS ===== */
+/* ===== HOJAS: se ajustan al área realmente visible (arregla iOS/Brave/Safari) ===== */
 function ajustar() {
   const v = window.visualViewport;
   document.querySelectorAll('.overlay.on').forEach(o => {
@@ -127,7 +111,6 @@ function ajustar() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', ajustar); visualViewport.addEventListener('scroll', ajustar); }
 window.addEventListener('resize', ajustar);
-
 function bloquear() {
   if (document.body.style.position === 'fixed') return;
   scrollGuardado = window.scrollY; const s = document.body.style;
@@ -142,8 +125,6 @@ function show(id) {
   if (id === 'sheet-carrito') pintarCarrito();
   const o = $(id); o.querySelector('.sheet').style.transform = '';
   bloquear(); o.classList.add('on'); ajustar();
-  const firstInput = o.querySelector('input:not([disabled]), button:not([disabled])');
-  if (firstInput && window.innerWidth >= 600) firstInput.focus();
 }
 function hide(id) { $(id).classList.remove('on'); desbloquear(); }
 function abrir(id) { show(id); history.pushState({ s: id }, ''); }
@@ -154,26 +135,22 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
 
 function abrirCheckout() {
   if (!carrito.length) return;
-  setEntrega('domicilio');
+  setEntrega('domicilio');           // reinicia a "domicilio" cada vez
   ir('sheet-carrito', 'sheet-checkout');
 }
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 1600); }
 
-/* ===== TIPO DE ENTREGA ===== */
+/* ===== TIPO DE ENTREGA: domicilio o local ===== */
 function setEntrega(t) {
   tipoEntrega = t;
-  document.querySelectorAll('.et').forEach(b => {
-    const isSelected = b.dataset.tipo === t;
-    b.classList.toggle('on', isSelected);
-    b.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-  });
+  document.querySelectorAll('.et').forEach(b => b.classList.toggle('on', b.dataset.tipo === t));
   const d = document.getElementById('campos-domicilio');
   const l = document.getElementById('campos-local');
   if (d) d.classList.toggle('hide', t !== 'domicilio');
   if (l) l.classList.toggle('hide', t !== 'local');
 }
 
-/* ===== GESTO ===== */
+/* ===== GESTO: deslizar hacia abajo para cerrar ===== */
 function gestos() {
   document.querySelectorAll('.overlay').forEach(ov => {
     const sh = ov.querySelector('.sheet'); let y0 = 0, dy = 0, activo = false, b = null;
@@ -192,7 +169,7 @@ function gestos() {
   });
 }
 
-/* ===== INSTALAR COMO APP ===== */
+/* ===== INSTALAR COMO APP (pantalla completa) ===== */
 let dip = null;
 const esStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const esIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -226,12 +203,9 @@ function enviarPedido(e) {
   if (tipoEntrega === 'domicilio' && !dir && !ubi)
     return alert('Para entrega a domicilio, agrega tu dirección o comparte tu ubicación.');
 
-  const btnSubmit = $('btn-submit-order');
-  if (btnSubmit) { btnSubmit.disabled = true; btnSubmit.textContent = 'Enviando…'; }
-
-  const d = new Date();
+  const d = new Date(), p2 = n => String(n).padStart(2, '0');
   const orden = Math.floor(1000 + Math.random() * 9000);
-  const fecha = dateFormatter.format(d);
+  const fecha = `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
 
   let m = `*NUEVA ORDEN · MONSTER PAPAS SB*\n🧾 Orden: *#${orden}*\n🕒 Fecha: ${fecha}\n\n`;
   m += tipoEntrega === 'domicilio'
@@ -250,10 +224,6 @@ function enviarPedido(e) {
   carrito.forEach(i => m += `▪️ ${i.cantidad} x ${i.nombre} — ${money(i.precio * i.cantidad)}\n`);
   if (notas) m += `\n📝 *Notas:* ${notas}\n`;
   m += `\n━━━━━━━━━━━━━━\n💰 *TOTAL: ${money(total())}*\n━━━━━━━━━━━━━━`;
-
-  setTimeout(() => {
-    if (btnSubmit) { btnSubmit.disabled = false; btnSubmit.textContent = '📲 Pedir por WhatsApp'; }
-  }, 2000);
 
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, '_blank');
 }

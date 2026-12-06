@@ -1,1 +1,0 @@
-- [Diseño y Correcciones UI](CLAUDE.md) — refactor de diseño responsive completo
