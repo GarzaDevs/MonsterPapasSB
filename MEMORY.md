@@ -1,2 +1,1 @@
-- [design-v1](memory/design-v1.md) — Diseño nocturno neón aplicado (Bebas Neue + Space Grotesk, ink/neon/amber)
-- [audit-v1](memory/audit-v1.md) — Auditoría completa WIG + frontend-design aplicada a todas las páginas
+- [Diseño y Correcciones UI](CLAUDE.md) — refactor de diseño responsive completo

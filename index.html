@@ -22,6 +22,13 @@
 <body>
 <a href="#menu" class="skip-link">Saltar al contenido principal</a>
 
+<div class="install" id="install" hidden>
+  <img src="img/icon-192.png" alt="" width="36" height="36" loading="lazy">
+  <p id="install-txt"></p>
+  <button class="btn-inst" id="install-btn" hidden onclick="instalar()">Instalar app</button>
+  <button class="x" onclick="cerrarInstalar()" aria-label="Cerrar aviso de instalación">✕</button>
+</div>
+
 <header class="header">
   <a href="#menu" class="brand" aria-label="Monster Papas SB - Menú">
     <img src="img/LOGO.webp" alt="Monster Papas SB" width="36" height="36" loading="eager">
@@ -43,13 +50,6 @@
     </button>
   </div>
 </header>
-
-<div class="install" id="install" hidden>
-  <img src="img/icon-192.png" alt="" width="36" height="36" loading="lazy">
-  <p id="install-txt"></p>
-  <button class="btn-inst" id="install-btn" hidden onclick="instalar()">Instalar app</button>
-  <button class="x" onclick="cerrarInstalar()" aria-label="Cerrar aviso de instalación">✕</button>
-</div>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-inner">

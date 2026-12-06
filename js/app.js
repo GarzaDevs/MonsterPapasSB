@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 function tarjeta(p, i) {
   return `<article class="card" style="animation-delay:${Math.min(i, 12) * .05}s" onclick="abrirDetalle('${esc(p.id)}')">
     <div class="ph" style="background:${esc(p.color || '#14141E')}">
-      ${p.agotado ? '<span class="tag">Agotado</span>' : ''}
+      ${p.agotado ? '<span class="tag agotado">Agotado</span>' : ''}
       ${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="300" height="255" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
       <div class="fb" style="display:${p.imagen ? 'none' : 'flex'}" aria-hidden="true">${esc(p.emoji || '🍟')}</div>
     </div>
